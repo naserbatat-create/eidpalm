@@ -1,0 +1,37 @@
+﻿@import "tailwindcss";
+
+/* === Theme tokens (Emerald Night) === */
+@theme {
+  --color-background: #01241B;
+  --color-surface:    #072A21;
+  --color-panel:      #0B3127;
+  --color-foreground: #F6FBF9;
+  --color-gold:       #EABE4C;
+  --color-emerald:    #15B67A;
+}
+
+/* Base resets */
+* { box-sizing: border-box; }
+:root { color-scheme: dark; }
+html, body { min-height: 100%; }
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Arabic fallback via lang attribute */
+[lang="ar"] {
+  font-family: var(--font-noto-kufi, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* === Marquee animation (pauses on hover, honors reduced motion) === */
+:root { --marquee-speed: 28s; }
+
+.marquee { animation: marquee var(--marquee-speed) linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .marquee { animation: none !important; } }
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
