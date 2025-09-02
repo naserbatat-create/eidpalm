@@ -1,42 +1,25 @@
-﻿import WordsStrip from "./WordsStrip";
+﻿"use client";
+import React from "react";
 
 export default function Hero() {
   return (
-    <section
-      id="hero"
-      className="relative isolate min-h-[72svh] lg:min-h-[88svh] overflow-hidden"
-    >
-      {/* Background video */}
-<video
-  className="hero-video absolute inset-0 h-full w-full object-cover"
-  src="/media/header-teaser.mp4"
-  autoPlay
-  muted
-  loop
-  playsInline
-  preload="metadata"
-  aria-hidden="true"
-  poster="/media/header-teaser-fallback.jpg"
-/>
-
-      {/* Fallback image when reduced motion is on */}
-      <img
-        className="hero-fallback hidden absolute inset-0 h-full w-full object-cover"
-        src="/media/header-teaser-fallback.jpg"
-        alt=""
+    <section id="hero" className="relative min-h-[100svh] grid place-items-center">
+      <video
+        className="absolute inset-0 w-full h-full object-cover object-center"
+        src="/Header/header_teaser.mp4"
+        poster="/Header/header_teaser_fallback.jpg"
+        muted
+        autoPlay
+        playsInline
+        loop
+        preload="metadata"
       />
-
-      {/* Subtle dark overlay for readability */}
-      <div className="absolute inset-0 bg-[var(--panel)]/35" />
-
-      {/* Headline only (no subtitle or buttons) */}
-<h1 className="max-w-4xl font-semibold tracking-tight text-[var(--foreground)] text-4xl md:text-6xl">
-  Unforgettable Moments &amp; More
-</h1>
+      <div className="hero-gradient absolute inset-0" />
+      <div className="relative z-10 text-center px-4">
+        <h1 className="text-3xl md:text-5xl font-semibold">
+          Unforgettable Moments &amp; Beyond.
+        </h1>
       </div>
-
-import WordsStrip from "./WordsStrip";
-      <WordsStrip />
     </section>
   );
 }

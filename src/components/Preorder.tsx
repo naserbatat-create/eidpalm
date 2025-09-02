@@ -2,11 +2,12 @@
 import React, { useState } from "react";
 import Modal from "./Modal";
 
+const API = (process.env.NEXT_PUBLIC_API_BASE || "") + "/api";
+const FALLBACK_FORMSPREE = "https://formspree.io/f/movnalpw";
+
 export default function Preorder() {
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<"idle"|"loading"|"success"|"error">("idle");
-
-  const FORM_ENDPOINT = "https://formspree.io/f/movnalpw";
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -14,11 +15,20 @@ export default function Preorder() {
     const data = new FormData(e.currentTarget);
     data.append("_subject", "Eid Palm Preorder");
 
+    // Prefer PHP endpoint if available
+    const target = process.env.NEXT_PUBLIC_API_BASE ? (API + "/preorder.php") : FALLBACK_FORMSPREE;
+
     try {
-      const res = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { "Accept": "application/json" } });
-      if (res.ok) { setStatus("success"); (e.currentTarget as HTMLFormElement).reset(); }
-      else { setStatus("error"); }
-    } catch { setStatus("error"); }
+      const res = await fetch(target, { method: "POST", body: data, headers: { "Accept": "application/json" } });
+      if (res.ok) {
+        setStatus("success");
+        (e.currentTarget as HTMLFormElement).reset();
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
@@ -47,7 +57,7 @@ export default function Preorder() {
         </button>
       </div>
 
-      {/* Image box slightly smaller on md+ */}
+      {/* Slightly smaller image on md+ */}
       <div className="rounded-2xl overflow-hidden border border-white/10 inner-soft w-full md:max-w-md md:justify-self-end">
         <img src="/Preorder/Preorder_image.jpg" alt="Preorder" className="w-full h-full object-contain bg-black/10" loading="lazy"/>
       </div>

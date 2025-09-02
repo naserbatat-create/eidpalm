@@ -1,20 +1,58 @@
 ﻿"use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
-type Card = { src: string; likes: number };
+type Card = { src: string; slug: string; likes: number };
+const API = (process.env.NEXT_PUBLIC_API_BASE || "") + "/api";
 
 const initial: Card[] = [
-  { src: "/Votes/vote_1.jpg", likes: 0 },
-  { src: "/Votes/vote_2.jpg", likes: 0 },
-  { src: "/Votes/vote_3.jpg", likes: 0 },
-  { src: "/Votes/vote_4.jpg", likes: 0 },
+  { src: "/Votes/vote_1.jpg", slug: "vote_1", likes: 0 },
+  { src: "/Votes/vote_2.jpg", slug: "vote_2", likes: 0 },
+  { src: "/Votes/vote_3.jpg", slug: "vote_3", likes: 0 },
+  { src: "/Votes/vote_4.jpg", slug: "vote_4", likes: 0 },
 ];
 
 export default function Votes() {
   const [cards, setCards] = useState<Card[]>(initial);
 
-  const like = (i: number) =>
-    setCards(prev => prev.map((c, idx) => (idx === i ? { ...c, likes: c.likes + 1 } : c)));
+  // load counts from API (if available)
+  useEffect(() => {
+    (async () => {
+      try {
+        const res = await fetch(API + "/get_votes.php", { cache: "no-store" });
+        if (!res.ok) return;
+        const json = await res.json();
+        if (json?.ok && json.data) {
+          setCards((prev) =>
+            prev.map((c) => ({ ...c, likes: Number(json.data[c.slug] || 0) }))
+          );
+        }
+      } catch {}
+    })();
+  }, []);
+
+  const like = async (i: number) => {
+    const slug = cards[i].slug;
+    // simple client guard
+    if (localStorage.getItem("voted_"+slug)) return;
+    localStorage.setItem("voted_"+slug, "1");
+
+    // optimistic UI
+    setCards((prev)=> prev.map((c,idx)=> idx===i ? {...c, likes: c.likes+1} : c));
+
+    try {
+      const res = await fetch(API + "/vote.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug }),
+      });
+      if (res.ok) {
+        const j = await res.json();
+        if (j?.ok && typeof j.count === "number") {
+          setCards((prev)=> prev.map((c)=> c.slug===slug ? {...c, likes: j.count} : c));
+        }
+      }
+    } catch {}
+  };
 
   return (
     <section id="votes" className="max-w-6xl mx-auto px-4 md:px-6 py-12 md:py-16">
@@ -27,7 +65,7 @@ export default function Votes() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {cards.map((c, i) => (
           <button
-            key={i}
+            key={c.slug}
             onClick={() => like(i)}
             className="relative overflow-hidden rounded-2xl border border-white/10 gold-ring lift text-left"
             aria-label={`Like design ${i + 1}`}
