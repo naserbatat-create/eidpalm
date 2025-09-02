@@ -1,51 +1,46 @@
 ﻿"use client";
-import { useEffect, useState } from "react";
-import { Heart } from "lucide-react";
+import React, { useState } from "react";
 
-type CardProps = { id: string };
+type Card = { src: string; likes: number };
 
-function VoteCard({ id }: CardProps) {
-  const [count, setCount] = useState<number>(0);
-  const [pressed, setPressed] = useState<boolean>(false);
-
-  // Load/save per-card count in localStorage
-  useEffect(() => {
-    const saved = localStorage.getItem(`votes:${id}`);
-    if (saved) setCount(Number(saved));
-  }, [id]);
-
-  useEffect(() => {
-    localStorage.setItem(`votes:${id}`, String(count));
-  }, [id, count]);
-
-  return (
-    <div className="rounded-2xl ring-1 ring-white/10 bg-white/[0.04] p-6 min-h-56 grid place-items-center">
-      <button
-        aria-label="Vote"
-        aria-pressed={pressed}
-        onClick={() => { setCount((c) => c + 1); setPressed(true); setTimeout(()=>setPressed(false), 180); }}
-        className="grid place-items-center gap-2"
-      >
-        <span className={`rounded-full p-4 ring-1 transition-transform ${pressed ? "scale-95" : "scale-100"} ring-white/10 bg-white/5 hover:bg-white/10`}>
-          <Heart className={`size-7 ${pressed ? "fill-[--color-gold] text-[--color-gold]" : "text-[--color-gold]"}`} />
-        </span>
-        <span className="text-3xl tabular-nums">{count}</span>
-      </button>
-    </div>
-  );
-}
+const initial: Card[] = [
+  { src: "/Votes/vote_1.jpg", likes: 0 },
+  { src: "/Votes/vote_2.jpg", likes: 0 },
+  { src: "/Votes/vote_3.jpg", likes: 0 },
+  { src: "/Votes/vote_4.jpg", likes: 0 },
+];
 
 export default function Votes() {
+  const [cards, setCards] = useState<Card[]>(initial);
+
+  const like = (i: number) =>
+    setCards(prev => prev.map((c, idx) => (idx === i ? { ...c, likes: c.likes + 1 } : c)));
+
   return (
-    <section id="votes" className="relative py-16 md:py-24 border-t border-white/5">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-8">Vote your favorite design</h2>
-        <div className="grid gap-6 md:gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          <VoteCard id="classic" />
-          <VoteCard id="calligraphy" />
-          <VoteCard id="app" />
-          <VoteCard id="family" />
-        </div>
+    <section id="votes" className="max-w-6xl mx-auto px-4 md:px-6 py-12 md:py-16">
+      <h3 className="text-xl font-bold mb-3">Vote your favorite design</h3>
+      <p className="text-white/80 mb-6 max-w-3xl">
+        Be part of shaping tomorrow’s festive trends—you inspire us, and we aim to inspire you.
+        Cast your vote and help decide which designs become ICONIC.
+      </p>
+
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {cards.map((c, i) => (
+          <button
+            key={i}
+            onClick={() => like(i)}
+            className="relative overflow-hidden rounded-2xl border border-white/10 gold-ring lift text-left"
+            aria-label={`Like design ${i + 1}`}
+          >
+            <img src={c.src} alt={`Design ${i + 1}`} className="w-full h-[320px] md:h-[360px] object-cover" loading="lazy" />
+            <div className="absolute top-2 right-2 bg-black/55 px-2.5 py-1.5 rounded-full text-sm flex items-center gap-1">
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="#EABE4C">
+                <path d="M12 21s-7.3-4.3-9.3-8.3C1.5 9.5 3.4 6.5 6.3 6.1c1.8-.2 3.3.7 4 2 .7-1.3 2.2-2.2 4-2 2.9.4 4.8 3.4 3.6 6.6C19.3 16.7 12 21 12 21z"/>
+              </svg>
+              <span>{c.likes}</span>
+            </div>
+          </button>
+        ))}
       </div>
     </section>
   );

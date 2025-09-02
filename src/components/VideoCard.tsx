@@ -1,34 +1,35 @@
 ﻿"use client";
-import { useRef } from "react";
+import React from "react";
 
 type Props = {
   src: string;
-  poster?: string;
+  poster: string;
+  title: string;
   caption: string;
 };
 
-export default function VideoCard({ src, poster, caption }: Props) {
-  const ref = useRef<HTMLVideoElement>(null);
+export default function VideoCard({ src, poster, title, caption }: Props) {
+  const ref = React.useRef<HTMLVideoElement | null>(null);
+
+  const play = () => { ref.current?.play().catch(()=>{}); };
+  const pause = () => { ref.current?.pause(); };
 
   return (
-    <div className="group">
-      <div
-        className="relative overflow-hidden rounded-2xl ring-1 ring-white/10 bg-white/5 hover:bg-white/10 transition-colors"
-        onMouseEnter={() => { const v = ref.current; if (v) { v.currentTime = 0; v.play(); } }}
-        onMouseLeave={() => { const v = ref.current; if (v) { v.pause(); v.currentTime = 0; } }}
-      >
-        <video
-          ref={ref}
-          className="w-full h-full block"
-          src={src}
-          poster={poster}
-          muted
-          loop
-          playsInline
-          preload="metadata"
-        />
-      </div>
-      <p className="mt-3 text-sm opacity-90">{caption}</p>
-    </div>
+    <figure className="lift rounded-xl overflow-hidden bg-black/20 border border-white/10">
+      <video
+        ref={ref}
+        className="w-full aspect-video object-cover"
+        src={src}
+        poster={poster}
+        muted playsInline loop preload="metadata"
+        onMouseEnter={play}
+        onMouseLeave={pause}
+        controls={false}
+      />
+      <figcaption className="p-4">
+        <h4 className="text-base font-semibold">{title}</h4>
+        <p className="text-sm text-white/80 mt-1 leading-relaxed">{caption}</p>
+      </figcaption>
+    </figure>
   );
 }

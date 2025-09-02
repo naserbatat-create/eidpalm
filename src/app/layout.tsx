@@ -1,32 +1,28 @@
-﻿import type { Metadata } from "next";
+﻿import type { Metadata, Viewport } from "next";
+import React from "react";
 import "./globals.css";
-
-import Header from "@/components/Header";
-import SmoothScrollProvider from "@/components/SmoothScrollProvider";
-import { Inter_Tight, Noto_Kufi_Arabic } from "next/font/google";
-
-const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap" });
-const notoKufiArabic = Noto_Kufi_Arabic({ subsets: ["arabic"], variable: "--font-noto-kufi", display: "swap" });
+import Header from "../components/Header";
 
 export const metadata: Metadata = {
   title: "Eid Palm",
-  description: "Unforgettable Moments & more",
+  description: "Unforgettable Moments & Beyond",
+};
+
+export const viewport: Viewport = {
+  colorScheme: "dark",
+  themeColor: "#01241B",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${interTight.className} ${notoKufiArabic.variable} bg-background text-foreground`}>
-        <SmoothScrollProvider>
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2"
-          >
-            Skip to content
-          </a>
-          <Header />
-          <main id="main" className="pt-16">{children}</main>
-        </SmoothScrollProvider>
+      <head>
+        <link rel="preload" as="image" href="/Header/header_teaser_fallback.jpg" />
+      </head>
+      <body className="bg-[#01241B] text-[#F6FBF9]">
+        <a id="top" className="sr-only">top</a>
+        <Header />
+        {children}
       </body>
     </html>
   );

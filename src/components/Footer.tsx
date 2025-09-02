@@ -1,79 +1,83 @@
 ﻿"use client";
-import { useState } from "react";
-import Modal from "@/components/Modal";
+import React from "react";
+import Modal from "./Modal";
+import { PRIVACY_TEXT } from "../content/privacy";
+
+function Social({ href, label, svg }: { href: string; label: string; svg: React.ReactNode }) {
+  return (
+    <a href={href} aria-label={label} target="_blank" rel="noreferrer"
+       className="p-2 rounded-full bg-black/5 hover:bg-[#c7941a]/15 transition">
+      {svg}
+    </a>
+  );
+}
 
 export default function Footer() {
-  const [openVision, setOpenVision] = useState(false);
-  const [openLeader, setOpenLeader] = useState(false);
-  const [openPrivacy, setOpenPrivacy] = useState(false);
-  const year = new Date().getFullYear();
+  const [vm, setVM] = React.useState(false);
+  const [ceo, setCEO] = React.useState(false);
+  const [pp, setPP] = React.useState(false);
 
   return (
-    <footer id="footer" className="relative border-t border-white/5 mt-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-        <div className="flex flex-col md:flex-row items-center gap-4">
-          <div className="flex flex-wrap gap-3">
-            <button
-              onClick={() => setOpenVision(true)}
-              className="rounded-2xl px-4 py-2 ring-1 ring-white/10 bg-white/5 hover:bg-white/10 transition-colors"
-            >
-              Vision &amp; Mission
-            </button>
-            <button
-              onClick={() => setOpenLeader(true)}
-              className="rounded-2xl px-4 py-2 ring-1 ring-white/10 bg-white/5 hover:bg-white/10 transition-colors"
-            >
-              Leadership
-            </button>
-            <button
-              onClick={() => setOpenPrivacy(true)}
-              className="rounded-2xl px-4 py-2 ring-1 ring-white/10 bg-white/5 hover:bg-white/10 transition-colors"
-            >
-              Privacy Policy
-            </button>
-            <a
-              href="mailto:hello@eidpalm.com"
-              className="rounded-2xl px-4 py-2 ring-1 ring-[--color-emerald] text-[--color-emerald] hover:bg-[--color-emerald]/10 transition-colors"
-            >
-              Get in touch
-            </a>
-          </div>
+    <footer id="contact" className="bg-white text-[#0c1a16]">
+      <div className="mx-auto max-w-6xl px-4 md:px-6 py-10 grid md:grid-cols-3 gap-8">
 
-          <div className="ml-auto text-sm opacity-80">Eid Palm</div>
+        {/* LEFT: Logo + copyright */}
+        <div className="space-y-3">
+          <img src="/brand/eidpalm_logo.svg" alt="Eid Palm" className="h-24 w-auto" />
+          <div className="text-sm opacity-60">© 2025 Culture Element LLC</div>
         </div>
 
-        <p className="mt-6 text-xs opacity-60">© {year} Culture Element LLC. All rights reserved.</p>
+        {/* MIDDLE: Get in touch + socials */}
+        <div className="space-y-3">
+          <div className="text-sm">
+            <div className="font-semibold">Get in touch</div>
+            <a href="mailto:halla@eidpalm.com" className="text-[#c7941a] hover:underline">halla@eidpalm.com</a><br/>
+            <span>+971 55 516 6112</span><br/>
+            <span>UAE – KSA – Qatar</span>
+          </div>
+          <div className="flex items-center gap-3 pt-2">
+            <Social href="https://www.instagram.com/eid.palm/?hl=en" label="Instagram"
+              svg={<svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a5.5 5.5 0 1 1 0 11.001 5.5 5.5 0 0 1 0-11zM19 6.8a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"/></svg>} />
+            <Social href="https://www.linkedin.com/company/eid-palm/about/" label="LinkedIn"
+              svg={<svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5.001 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.3c0-1.26-.02-2.88-1.76-2.88-1.77 0-2.04 1.38-2.04 2.8V21h-4z"/></svg>} />
+            <Social href="https://www.facebook.com/profile.php?id=61563859272870" label="Facebook"
+              svg={<svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor"><path d="M13 22v-8h3l1-4h-4V7c0-1.1.9-2 2-2h2V1h-3a5 5 0 0 0-5 5v3H7v4h2v8h4z"/></svg>} />
+          </div>
+        </div>
+
+        {/* RIGHT: More — plain links */}
+        <div>
+          <div className="font-semibold mb-3">More</div>
+          <ul className="space-y-2">
+            <li><a onClick={()=>setVM(true)} className="cursor-pointer hover:text-[#c7941a]">Vision &amp; Mission</a></li>
+            <li><a onClick={()=>setCEO(true)} className="cursor-pointer hover:text-[#c7941a]">Founder &amp; CEO</a></li>
+            <li><a onClick={()=>setPP(true)} className="cursor-pointer hover:text-[#c7941a]">Privacy &amp; Policy</a></li>
+          </ul>
+        </div>
       </div>
 
-      {/* Vision & Mission */}
-      <Modal open={openVision} onClose={() => setOpenVision(false)} title="Vision & Mission">
-        <p>
-          <strong>Vision:</strong> Bring a modern, elegant centerpiece to Eid that gathers families,
-          sparks pride in heritage, and feels magical day and night.
-        </p>
-        <p>
-          <strong>Mission:</strong> Design safe, premium products and educational Zeena experiences
-          that make celebrating and learning effortless—at home and in public spaces.
-        </p>
+      {/* Modals with updated copy */}
+      <Modal open={vm} onClose={()=>setVM(false)} title="Vision & Mission">
+        <p><strong>Vision:</strong> To redefine the Islamic festivities through innovation and cultural pride.</p>
+        <p className="mt-3"><strong>Mission:</strong> Creating meaningful, modern, and memorable experiences for families through smart, culturally inspired products and platforms.</p>
+        <p className="mt-3"><strong>Values</strong></p>
+        <ul className="list-disc pl-5 space-y-2">
+          <li><strong>Authenticity:</strong> Committing to genuine cultural representation in every product, ensuring that each item not only decorates but also resonates with the deep-rooted traditions of Eid along culture.</li>
+          <li><strong>Innovation:</strong> Continually embracing new technologies and creative ideas to enhance the customer experience and the functionality of our products.</li>
+          <li><strong>Quality:</strong> Upholding the highest standards in manufacturing and design to ensure durability and aesthetic excellence in every product.</li>
+          <li><strong>Sustainability:</strong> Advocating for responsible production practices that minimize environmental impact, reflecting our commitment to future generations.</li>
+          <li><strong>Customer Centricity:</strong> Placing the customer at the heart of everything we do, ensuring a personalized and satisfying experience.</li>
+          <li><strong>Community Engagement:</strong> Actively participating in community activities and fostering connections that strengthen communal bonds and culture.</li>
+        </ul>
       </Modal>
 
-      {/* Leadership */}
-      <Modal open={openLeader} onClose={() => setOpenLeader(false)} title="Leadership">
-        <p>
-          Eid Palm is led by Naser Batat (Founder &amp; CEO), supported by a network of designers,
-          educators, and manufacturing partners committed to quality, safety, and cultural
-          authenticity.
-        </p>
+      <Modal open={ceo} onClose={()=>setCEO(false)} title="Founder & CEO">
+        <p>Naser Batat is the visionary behind the Eid Palm. With a rich background in strategic growth and a passion for cultural storytelling, Naser blends innovation with tradition. As the Head of Commercial Services for Guinness World Records in the MENA and Turkey regions, he has honed his expertise in creating memorable experiences and leading ambitious projects. Above all, Naser is a proud father and a blessed husband, drawing inspiration from his family to bring meaningful ideas to life.</p>
+        <p className="mt-3">The Eid Palm is a reflection of Naser’s commitment to bridging heritage and modern celebration. Inspired by his own family and driven by a desire to enrich Eid traditions, he has transformed a heartfelt idea into a beautifully crafted centerpiece that brings families together. His leadership continues to guide the Eid Palm’s journey from concept to homes around the world.</p>
       </Modal>
 
-      {/* Privacy Policy */}
-      <Modal open={openPrivacy} onClose={() => setOpenPrivacy(false)} title="Privacy Policy">
-        <p>
-          We collect the minimal information needed to record preorder interest (name, email, and
-          optional country). We do not sell personal data. Data is used to contact you about
-          product updates and launch details, and can be deleted on request at any time by emailing
-          hello@eidpalm.com.
-        </p>
+      <Modal open={pp} onClose={()=>setPP(false)} title="Privacy & Policy">
+        {PRIVACY_TEXT.split("\\n\\n").map((p,i)=><p key={i} className="mb-3">{p}</p>)}
       </Modal>
     </footer>
   );

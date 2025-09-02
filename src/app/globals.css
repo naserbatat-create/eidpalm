@@ -1,37 +1,49 @@
 ﻿@import "tailwindcss";
 
-/* === Theme tokens (Emerald Night) === */
-@theme {
-  --color-background: #01241B;
-  --color-surface:    #072A21;
-  --color-panel:      #0B3127;
-  --color-foreground: #F6FBF9;
-  --color-gold:       #EABE4C;
-  --color-emerald:    #15B67A;
+/* base */
+html, body { height: 100%; }
+html { scroll-behavior: smooth; }
+body { background: #01241B; color: #F6FBF9; }
+
+/* sticky header offset */
+section { scroll-margin-top: 88px; }
+
+/* hero readability overlay (lightened ~12%) */
+.hero-gradient {
+  background: linear-gradient(
+    to bottom,
+    rgba(1,36,27,.28),
+    rgba(1,36,27,.50) 52%,
+    rgba(1,36,27,.82)
+  );
 }
 
-/* Base resets */
-* { box-sizing: border-box; }
-:root { color-scheme: dark; }
-html, body { min-height: 100%; }
-body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* thin gold divider */
+.section-divider {
+  height: 2px;
+  background: linear-gradient(90deg, rgba(0,0,0,0), #E4B84C, rgba(0,0,0,0));
+  opacity: .7;
 }
 
-/* Arabic fallback via lang attribute */
-[lang="ar"] {
-  font-family: var(--font-noto-kufi, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
-}
+/* marquee (20% slower) */
+@keyframes marquee { 0% { transform: translateX(0) } 100% { transform: translateX(-50%) } }
+.marquee-wrap { overflow: hidden; border-top: 1px solid #E4B84C20; border-bottom: 1px solid #E4B84C20; background: rgba(228,184,76,0.03); }
+.marquee-track { display: inline-flex; white-space: nowrap; animation: marquee 28s linear infinite; text-transform: uppercase; letter-spacing: .07em; }
+.marquee-item { opacity: .92; }
+.marquee-sep { opacity: .55; margin: 0 1.35rem; }
 
-/* === Marquee animation (pauses on hover, honors reduced motion) === */
-:root { --marquee-speed: 28s; }
+/* micro-interactions */
+.lift { transition: transform .15s ease, box-shadow .15s ease; }
+.lift:hover { transform: translateY(-2px); }
+.gold-ring:hover { box-shadow: 0 0 0 2px #E4B84C80; }
+.inner-soft { box-shadow: inset 0 1px 8px rgba(0,0,0,.35); }
 
-.marquee { animation: marquee var(--marquee-speed) linear infinite; }
-.marquee:hover { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .marquee { animation: none !important; } }
+/* swipe helpers */
+.snap-x-mandatory { scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.snap-center { scroll-snap-align: center; }
 
-@keyframes marquee {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+/* reduced motion */
+@media (prefers-reduced-motion) {
+  .marquee-track { animation-duration: 50s; }
+  .lift:hover { transform: none; }
 }
